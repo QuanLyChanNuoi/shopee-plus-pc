@@ -82,8 +82,8 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           $tag = "pc-latest"
-          gh release view $tag 2>$null
+          gh release view $tag --repo "${{ github.repository }}" 2>$null
           if ($LASTEXITCODE -ne 0) {
-            gh release create $tag --title "Shopee Plus Miễn Phí - bản PC" --notes "Bộ cài Windows: tải ShopeePlusFree-Setup.exe rồi chạy. Cài xong có biểu tượng ngoài Desktop."
+            gh release create $tag --repo "${{ github.repository }}" --title "Shopee Plus Miễn Phí - bản PC" --notes "Bộ cài Windows: tải ShopeePlusFree-Setup.exe rồi chạy. Cài xong có biểu tượng ngoài Desktop."
           }
-          gh release upload $tag "Output\ShopeePlusFree-Setup.exe" --clobber
+          gh release upload $tag --repo "${{ github.repository }}" "Output\ShopeePlusFree-Setup.exe" --clobber
