@@ -1,0 +1,4 @@
+# Ứng dụng chỉ dùng thư viện chuẩn của Python (Tkinter + SQLite).
+# Các gói dưới đây chỉ cần khi đóng gói / tạo icon:
+pyinstaller>=6.0; sys_platform == "win32"
+Pillow>=10.0  # chỉ để chạy tools/make_icon.py
